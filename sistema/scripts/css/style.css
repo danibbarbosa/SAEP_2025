@@ -1,0 +1,40 @@
+/* Centralização e estilos básicos */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Centralizar formulários */
+.form-center {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Melhorar tabelas */
+.table th {
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+/* Alertas */
+.alert {
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* Botões */
+.btn {
+    margin: 2px;
+}
+
+/* Centralizar cards */
+.card {
+    margin: 0 auto;
+    max-width: 800px;
+}

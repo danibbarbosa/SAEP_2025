@@ -1,0 +1,20 @@
+{% extends 'sistema/base.html' %}
+{% block title %}Detalhes do Produto{% endblock %}
+
+{% block content %}
+<h2>Detalhes do Produto</h2>
+
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <h4>{{ produto.nome }} ({{ produto.modelo }})</h4>
+        <p><strong>Categoria:</strong> {{ produto.categoria }}</p>
+        <p><strong>Marca:</strong> {{ produto.marca }}</p>
+        <p><strong>Quantidade em estoque:</strong> {{ produto.quantidade_atual }}</p>
+        <p><strong>Estoque mínimo:</strong> {{ produto.estoque_minimo }}</p>
+        <p><strong>Especificações:</strong><br>{{ produto.especificacoes|linebreaks }}</p>
+    </div>
+</div>
+
+<a href="{% url 'sistema:editar_produto' produto.id %}" class="btn btn-warning mt-3">Editar</a>
+<a href="{% url 'sistema:lista_produtos' %}" class="btn btn-secondary mt-3">Voltar</a>
+{% endblock %}

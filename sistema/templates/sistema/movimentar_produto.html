@@ -1,0 +1,29 @@
+{% extends 'sistema/base.html' %}
+{% block content %}
+<div class="form-center">
+    <h2 class="text-center">Movimentar Produto: {{ produto.nome }}</h2>
+
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Tipo de Movimentação:</label>
+            <select name="tipo_movimentacao" class="form-select" required>
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Quantidade:</label>
+            <input type="number" name="quantidade" class="form-control" min="1" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Observação:</label>
+            <textarea name="observacao" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success">Registrar Movimentação</button>
+            <a href="{% url 'sistema:detalhe_produto' produto.id %}" class="btn btn-secondary">Voltar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
